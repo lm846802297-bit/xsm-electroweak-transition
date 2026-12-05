@@ -30,25 +30,28 @@ x_3S_3A_0^aA_0^a+y_3S_3^2A_0^aA_0^a
 +x'_3S_3B_0^2+y'_3S_3^2B_0^2.
 \]
 
-Under (S_3=S'_3+\delta_3),
+Under the field shift `S_3 = S'_3 + delta_3`, the action gives
 
 \[
 x'_3=x_3+2y_3\delta_3,\qquad y'_3=y_3,
 \]
 
 with the analogous relation in the U(1) sector. The 4D portal shift is
-(a'_1=a_1+2a_2\delta), with (\delta_3=\delta/\sqrt T).
-The printed 2026 linear matching formula changes by (4y_3\delta_3), while the displayed action requires (2y_3\delta_3). The half-normalized candidate satisfies the identity exactly in both SU(2) and U(1) sectors.
+`a'_1 = a_1 + 2 a_2 delta`, with `delta_3 = delta/sqrt(T)`.
+The printed 2026 linear matching formula changes by `4 y_3 delta_3`, while the displayed action requires `2 y_3 delta_3`. The half-normalized candidate satisfies the identity exactly in both SU(2) and U(1) sectors.
 
 ## Numerical and analytic validation
 
-- Static hard 1PI derivation: the SU(2) and U(1) generator traces are both (1/2), and their mixed trace vanishes.
-- Evanescent hard sum-integral: ((3-d)I_2\to1/(8\pi^2)).
-- Independent finite-mass holonomy routes: maximum absolute difference (2.22\times10^{-16}) over (M/T=0.02,0.05,0.1,0.2,0.5,1,2,4).
-- Soft threshold: four tests pass; two 65-digit synthetic fixtures give maximum scaled analytic/quadrature/shift discrepancy (2.17\times10^{-66}).
-- At the (T=120\,\mathrm{GeV}) fixture, the temporal contribution to the one-loop (ar b_{1,3}) changes from (-35.1366012) to (-17.5683006\,\mathrm{GeV}^{5/2}) when the candidate replaces the printed linear coefficient. The quadratic (y_i) contribution remains unchanged.
+- Static hard 1PI derivation: the SU(2) and U(1) generator traces are both `1/2`, and their mixed trace vanishes.
+- Evanescent hard sum-integral:
+  \[
+  (3-d)I_2\longrightarrow\frac{1}{8\pi^2}.
+  \]
+- Independent finite-mass holonomy routes: maximum absolute difference `2.22e-16` over `M/T = 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 4`.
+- Soft threshold: four tests pass; two 65-digit synthetic fixtures give maximum scaled analytic/quadrature/shift discrepancy `2.17e-66`.
+- At the `T = 120 GeV` fixture, the temporal contribution to the one-loop `bbar_1,3` changes from `-35.1366012` to `-17.5683006 GeV^(5/2)` when the candidate replaces the printed linear coefficient. The quadratic `y_i` contribution remains unchanged.
 
-The 2021 Schicho et al. paper's printed (x_3) normalization is not used as confirmation of the candidate. Its (a_1^2) contribution to (y_3) agrees with the independent second-mass-derivative calculation; the linear-normalization issue is documented in the soft-threshold audit.
+The 2021 Schicho et al. paper's printed `x_3` normalization is not used as confirmation of the candidate. Its `a_1^2` contribution to `y_3` agrees with the independent second-mass-derivative calculation; the linear-normalization issue is documented in the soft-threshold audit.
 
 ## Remaining work
 
