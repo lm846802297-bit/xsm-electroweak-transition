@@ -2,99 +2,58 @@
 
 ## Status
 
-**Open candidate discrepancy.** The algebraic mismatch is established for the displayed operator basis and published LO matching relations. A final claim about an error in the published matching awaits a full independent 1PI calculation and an executed DRalgo comparison.
+The static hard-mode 1PI calculation and the one-loop soft temporal threshold audit are complete. Both support the half-normalized linear temporal coupling at the stated matching order. The remaining independent execution check is the native Mathematica/DRalgo comparison.
 
-## Published temporal action and matching
+The supported action-normalized candidate is
 
-The temporal part of the 3D action in Ramsey-Musolf, Tenkanen and Tran, JHEP 09 (2026) 260, Eq. (B.1), contains the operators
+\[
+x_3=\frac{g^2\sqrt T\,a_1}{2(4\pi)^2},\qquad
+x'_3=\frac{g'^2\sqrt T\,a_1}{2(4\pi)^2},
+\]
+\[
+y_3=\frac{g^2T\,a_2}{2(4\pi)^2},\qquad
+y'_3=\frac{g'^2T\,a_2}{2(4\pi)^2}.
+\]
+
+Detailed derivations and replay records:
+- [Static hard temporal portal audit](static-temporal-portal-audit/README.md)
+- [Soft temporal threshold audit](soft-temporal-threshold-audit/README.md)
+- [DRalgo execution plan](dralgo-cross-check.md)
+
+## Finite field-shift identity
+
+The temporal part of the 3D action contains
 
 \[
 \mathcal L_{3,\mathrm{temporal}}\supset
-x_3 S_3 A_0^a A_0^a+y_3S_3^2A_0^aA_0^a
+x_3S_3A_0^aA_0^a+y_3S_3^2A_0^aA_0^a
 +x'_3S_3B_0^2+y'_3S_3^2B_0^2.
 \]
 
-The LO matching relations in Eqs. (B.18)--(B.21) are
+Under (S_3=S'_3+\delta_3),
 
 \[
-\begin{aligned}
-x_3&=\frac{\sqrt T}{(4\pi)^2}g^2a_1,&
- y_3&=\frac{T}{(4\pi)^2}\frac12g^2a_2,\\
-x'_3&=\frac{\sqrt T}{(4\pi)^2}g'^2a_1,&
- y'_3&=\frac{T}{(4\pi)^2}\frac12g'^2a_2.
-\end{aligned}
+x'_3=x_3+2y_3\delta_3,\qquad y'_3=y_3,
 \]
 
-The 4D field translation S4=S4'+delta induces
+with the analogous relation in the U(1) sector. The 4D portal shift is
+(a'_1=a_1+2a_2\delta), with (\delta_3=\delta/\sqrt T).
+The printed 2026 linear matching formula changes by (4y_3\delta_3), while the displayed action requires (2y_3\delta_3). The half-normalized candidate satisfies the identity exactly in both SU(2) and U(1) sectors.
 
-\[
-a'_1=a_1+2a_2\delta,\qquad \delta_3=\frac{\delta}{\sqrt T}.
-\]
+## Numerical and analytic validation
 
-## Direct transformation of the 3D action
+- Static hard 1PI derivation: the SU(2) and U(1) generator traces are both (1/2), and their mixed trace vanishes.
+- Evanescent hard sum-integral: ((3-d)I_2\to1/(8\pi^2)).
+- Independent finite-mass holonomy routes: maximum absolute difference (2.22\times10^{-16}) over (M/T=0.02,0.05,0.1,0.2,0.5,1,2,4).
+- Soft threshold: four tests pass; two 65-digit synthetic fixtures give maximum scaled analytic/quadrature/shift discrepancy (2.17\times10^{-66}).
+- At the (T=120\,\mathrm{GeV}) fixture, the temporal contribution to the one-loop (ar b_{1,3}) changes from (-35.1366012) to (-17.5683006\,\mathrm{GeV}^{5/2}) when the candidate replaces the printed linear coefficient. The quadratic (y_i) contribution remains unchanged.
 
-For the displayed operators, substituting S3=S3'+delta3 gives
+The 2021 Schicho et al. paper's printed (x_3) normalization is not used as confirmation of the candidate. Its (a_1^2) contribution to (y_3) agrees with the independent second-mass-derivative calculation; the linear-normalization issue is documented in the soft-threshold audit.
 
-\[
-x'_3=x_3+2y_3\delta_3,\qquad y'_3=y_3.
-\]
+## Remaining work
 
-However, substituting the shifted 4D portal parameter into Eq. (B.18) gives
+1. Execute the pinned DRalgo comparison with Mathematica/GroupMath and preserve native outputs, versions, hardware and hashes.
+2. Compare the tensor-to-action symmetry factors in that runtime against the static 1PI coefficients.
+3. Once the runtime comparison agrees, update the complete second-stage matching record and determine whether the discrepancy is a printed coefficient error or a convention mismatch.
 
-\[
-\begin{aligned}
-\Delta x_3^{\mathrm{paper}}
-&=\frac{\sqrt T}{(4\pi)^2}g^2(2a_2\delta)\\
-&=\frac{2T}{(4\pi)^2}g^2a_2\delta_3
-=4y_3\delta_3.
-\end{aligned}
-\]
-
-The action transformation requires 2y3 delta3. The mismatch is therefore
-
-\[
-\boxed{\Delta x_3^{\mathrm{paper}}-2y_3\delta_3=2y_3\delta_3.}
-\]
-
-The same result follows for the primed U(1) coefficient x3'. If Eqs. (B.18) and (B.19) were smaller by a factor of two, the displayed temporal action would transform covariantly while Eqs. (B.20) and (B.21) remain unchanged.
-
-## Independent hard-mode determinant check
-
-At leading order in the Higgs mass expansion, the singlet-dependent Higgs mass insertion is
-
-\[
-m_H^2(S)=m_{H,0}^2+\frac{a_1}{2}S+\frac{a_2}{2}S^2.
-\]
-
-The one-loop hard contribution to the coefficient of A0^2 is a common loop function multiplying this mass insertion. Consequently, the coefficients of S A0^2 and S^2 A0^2 must inherit the same common loop factor multiplying a1/2 and a2/2, respectively. This relative normalization supports the factor-one-half candidate for x3 when y3 is taken from Eq. (B.20). The full gauge-covariant 1PI calculation, including the seagull and two-linear-A0 diagrams, is still required before calling this a confirmed correction.
-
-## DRalgo source-level cross-check
-
-At DRalgo commit e00c28e3d01c83f2f2f205ba508b21709eef2d41:
-
-- tests/smRealSinglet.m (blob 2f1ac03cb04effe1b548311325fffdfa320884f3) contains the expected temporal-coupling tensor components
-  \[
-  \texttt{lamVVSL[1]}=\frac{g^2\sqrt T\,\mu_m}{16\pi^2},\qquad
-  \texttt{lamVL[5]}=\frac{g^2T\,\lambda_m}{8\pi^2}.
-  \]
-- The DRalgo manual identifies lamVVSL as a V^2 S tensor and lamVL as a V^2 S^2 tensor.
-- The xSM example constructs scalar cubic and quartic tensors with GradCubic and GradQuartic. In the symmetric tensor convention, the corresponding action coefficients are the cubic tensor divided by 2! for two identical vector fields, and the quartic tensor divided by 2!2!.
-
-Thus the corresponding action coefficients are
-
-\[
-x_3^{\mathrm{DRalgo}}=\frac{g^2\sqrt T\,a_1}{2(4\pi)^2},\qquad
-y_3^{\mathrm{DRalgo}}=\frac{g^2T\,a_2}{2(4\pi)^2},
-\]
-
-which obey the finite-shift identity and agree with the factor-one-half candidate for x3. This is a source-level comparison, not an executed Mathematica result; the tensor-to-action normalization must be checked in a runnable DRalgo session.
-
-## Required closure tests
-
-1. Derive Gamma(A0 A0 S) and Gamma(A0 A0 S S) directly from the same hard-mode diagrams, retaining all symmetry factors.
-2. Reproduce lamVVSL and lamVL numerically with DRalgo and convert its tensor convention to the coefficients in Eq. (B.1).
-3. Compare the SU(2) and U(1) sectors independently.
-4. Recompute the second-stage tadpole bbar(1,3) with the verified coefficients.
-5. Only then decide whether the issue is a typo in Eqs. (B.18)--(B.19), a convention mismatch, or an additional matching contribution.
-
-Primary sources: arXiv:2409.17554, Appendix B.1 and Eqs. (B.18)--(B.21); DRalgo examples/15_smRealSinglet.m, tests/smRealSinglet.m, and manual/main.tex at the commit above.
+The present calculations cover the static one-loop temporal portal and Gaussian soft temporal threshold. They do not include a full phase-transition scan or gravitational-wave prediction.
