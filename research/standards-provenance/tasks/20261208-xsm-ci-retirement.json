@@ -1,0 +1,29 @@
+{
+  "record_type": "task_provenance",
+  "provenance_version": "1.0.0",
+  "task_id": "20261208-xsm-ci-retirement",
+  "repository": "lm846802297-bit/xsm-electroweak-transition",
+  "task_brief_path": "research/task_briefs/20261208-xsm-ci-retirement.md",
+  "task_brief_sha256": "0b7037cbd0d40389e19621288461ad0ce8b7392f351ed0fd2844c40121f6e58e",
+  "central_repository": "lm846802297-bit/high-energy-theory-research",
+  "central_commit_sha": "14155487afc075d301fa7f6cf452c7bff137e869",
+  "lock_file_path": "research/standards-lock.yaml",
+  "lock_file_sha256": "2f7a0ac8a20efe161d6b4b3fb9a338e21834ee78b52e4ab9757a952672a69398",
+  "applied_profiles": [
+    "task-handoff",
+    "research-quality-gate",
+    "git-review-and-merge"
+  ],
+  "project_extensions": [
+    {
+      "path": "CONTRIBUTING.md",
+      "scope": "xSM review, primary compute environment, and independent CI validation"
+    }
+  ],
+  "acceptance_criteria": [
+    "Manifest-equipped same-repository PR heads with identical merge trees use central CI without duplicate full local validation.",
+    "Forks, pre-manifest heads, and differing merge trees retain applicable local fallback validation.",
+    "Local routing regressions and standards provenance validation pass.",
+    "Hosted PR-head and integrated main report central success on their exact source SHAs."
+  ]
+}
