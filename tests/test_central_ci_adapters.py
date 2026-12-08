@@ -147,6 +147,7 @@ class Coverage(unittest.TestCase):
         tests = workflow("tests.yml")
         standards = workflow("standards-adoption-validation.yml")
         self.assertIn("pull_request", tests["on"])
+        self.assertIn("workflow_dispatch", tests["on"])
         self.assertIn("research/**", tests["on"]["push"]["branches"])
         self.assertIn("pull_request", standards["on"])
         self.assertIn("workflow_dispatch", standards["on"])
