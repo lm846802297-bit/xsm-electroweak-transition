@@ -25,11 +25,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
-      - name: Dispatch trusted same-repository PR, main push, or manual SHA
+      - name: Dispatch exact main push or manual source SHA
         env:
           TOKEN: ${{ secrets.CENTRAL_CI_DISPATCH_TOKEN }}
           REPOSITORY: ${{ github.repository }}
-          SHA: ${{ inputs.source_sha || github.event.pull_request.head.sha || github.sha }}
+          SHA: ${{ inputs.source_sha || github.sha }}
           EVENT: ${{ github.event_name }}
         run: |
           python - <<'PY'
