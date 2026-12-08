@@ -10,6 +10,8 @@ Public research repository for an independent audit of the real-singlet extensio
 
 ## Current status
 
+> The owner requested integration of this research baseline to support the CI migration. The work is still in progress: integration does not establish the outstanding physical validation or turn candidate findings into confirmed results. See the [integration and provenance note](metadata/INTEGRATION_STATUS_2026-12-08.md).
+
 - Analytic tree-level basis map: implemented.
 - LO 3D scalar matching: implemented.
 - NLO scalar matching equations B.5--B.10 of JHEP 09 (2026) 260: implemented.
@@ -38,6 +40,10 @@ The basis map uses S_LX = S_RMT + delta, with delta = v_s when mapping the Liu--
 
     python -m pip install -e '.[test]'
     pytest
+
+## Shared research standards
+
+This repository adopts the central research standards pinned in [research/standards-lock.yaml](research/standards-lock.yaml). See the [Central Research Standards Index](https://github.com/lm846802297-bit/high-energy-theory-research/blob/142267bc803c90aa681110293b66b73947bbcaa1/docs/governance/CENTRAL_STANDARDS_INDEX.md). The xSM potential, A2/A3 basis maps, dimensional-reduction matching, thermal EFT conventions and physics-specific validation remain local.
 
 ## Research policy
 
