@@ -1,17 +1,7 @@
 name: Dispatch central CI
 on:
   push:
-    branches: [main]
-    paths:
-      - ".central-ci.json"
-      - "research/standards-lock.yaml"
-      - "research/standards-provenance/**"
-      - "research/**/task_briefs/**"
-      - "**/run_manifest.json"
-      - "AGENTS.md"
-      - "provenance/**"
-      - ".github/workflows/standards-adoption-validation.yml"
-      - ".github/workflows/tests.yml"
+    branches: [main, 'research/**']
   workflow_dispatch:
     inputs:
       source_sha:
@@ -25,7 +15,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
-      - name: Dispatch exact main push or manual source SHA
+      - name: Dispatch exact push or manual source SHA
         env:
           TOKEN: ${{ secrets.CENTRAL_CI_DISPATCH_TOKEN }}
           REPOSITORY: ${{ github.repository }}

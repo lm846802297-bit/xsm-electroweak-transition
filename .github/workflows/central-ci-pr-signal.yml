@@ -1,17 +1,6 @@
 name: Central CI PR Signal
 on:
   pull_request:
-    branches: [main]
-    paths:
-      - ".central-ci.json"
-      - "research/standards-lock.yaml"
-      - "research/standards-provenance/**"
-      - "research/**/task_briefs/**"
-      - "**/run_manifest.json"
-      - "AGENTS.md"
-      - "provenance/**"
-      - ".github/workflows/standards-adoption-validation.yml"
-      - ".github/workflows/tests.yml"
     types: [opened, synchronize, reopened, ready_for_review]
 permissions: {}
 jobs:
